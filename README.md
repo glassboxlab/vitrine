@@ -6,6 +6,8 @@
 
 <p align="center"><a href="https://glassboxlab.github.io/vitrine/"><img src="docs/img/hero.gif" width="100%" alt="Four glass cases: noise turning into a heart, three optimizers rolling down a surface, an attention head learning which drawer to open, and tokens filling eight expert tanks"></a></p>
 
+> **Preview.** We are still testing and polishing. If something looks wrong or runs slowly, please [open an issue](https://github.com/glassboxlab/vitrine/issues) with your browser and device.
+
 ## The gallery
 
 | Exhibit | What to look for | What is computed |

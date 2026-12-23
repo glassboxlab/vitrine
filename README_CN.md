@@ -6,6 +6,8 @@
 
 <p align="center"><a href="https://glassboxlab.github.io/vitrine/?lang=zh"><img src="docs/img/hero.gif" width="100%" alt="四个玻璃展柜：噪声变成爱心、三个优化器滚下曲面、注意力学会该开哪个抽屉、token 落进八个专家水箱"></a></p>
 
+> **预览版。** 还在测试和打磨。如果哪里不对或者卡顿，欢迎[提 issue](https://github.com/glassboxlab/vitrine/issues)，请写上浏览器和设备。
+
 ## 画廊
 
 | 展品 | 看什么 | 真正在算什么 |
