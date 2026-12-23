@@ -34,4 +34,7 @@ export function batch(net, k, n = 64) {
 }
 
 // busiest expert relative to a perfectly even split: 1 is ideal
-export const imbalance = load => Math.max(...load) / (load.reduce((a, b) => a + b, 0) / load.length);
+export function imbalance(load) {
+  const total = load.reduce((a, b) => a + b, 0);
+  return total ? (Math.max(...load) * load.length) / total : 1;
+}

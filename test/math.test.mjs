@@ -53,6 +53,14 @@ test("diffusion: samples land on the training set, for every shape", () => {
   }
 });
 
+test("diffusion: a step computed in pieces equals the whole step", () => {
+  const data = F.dataset("knot", 200), x = F.noise(50), whole = F.ddim(x, data, 0.6, 0.5), out = new Float32Array(150);
+  for (const [a, b] of [[0, 7], [7, 31], [31, 50]]) F.ddimRange(x, out, data, 0.6, 0.5, a, b);
+  assert.deepEqual(out, whole);
+});
+
+test("moe: imbalance of an empty load is defined", () => assert.equal(M.imbalance([0, 0, 0]), 1));
+
 test("attention: gradients match finite differences", () => {
   const net = A.init(), keys = [3, 1, 7, 0, 5, 2], slot = 2, h = 1e-5, { gQ, gK } = A.lossGrad(net, keys, slot);
   const num = (row, i) => { const v = row[i]; row[i] = v + h; const a = A.lossGrad(net, keys, slot).loss; row[i] = v - h; const b = A.lossGrad(net, keys, slot).loss; row[i] = v; return (a - b) / (2 * h); };

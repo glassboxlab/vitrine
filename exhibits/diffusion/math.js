@@ -34,12 +34,18 @@ export function denoise(px, py, pz, data, a, s) {
 
 // one deterministic DDIM step for every particle
 export function ddim(x, data, u0, u1) {
-  const p = schedule(u0), q = schedule(u1), out = new Float32Array(x.length);
-  for (let i = 0; i < x.length; i += 3) {
+  const out = new Float32Array(x.length);
+  ddimRange(x, out, data, u0, u1, 0, x.length / 3);
+  return out;
+}
+
+// the same step for particles from..to only, so a page can spread the work over several frames
+export function ddimRange(x, out, data, u0, u1, from, to) {
+  const p = schedule(u0), q = schedule(u1);
+  for (let i = 3 * from; i < 3 * to; i += 3) {
     const h = denoise(x[i], x[i + 1], x[i + 2], data, p.a, p.s);
     for (let j = 0; j < 3; j++) out[i + j] = q.a * h[j] + q.s * (x[i + j] - p.a * h[j]) / p.s;
   }
-  return out;
 }
 
 export function noise(n, seed = 7) {

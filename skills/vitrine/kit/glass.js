@@ -9,7 +9,11 @@ export const COLORS = Object.values(PALETTE);
 
 // A room with camera, light and floor.
 export function room(el, { eye = [6, 5, 8], look = [0, 1, 0], zoom = 1, floor = 0, size = 40 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); } catch (e) {
+    el.innerHTML = '<p class="nogl">This exhibit needs WebGL. Turn on hardware acceleration, or try another browser.<br>这个展品需要 WebGL。请打开浏览器的硬件加速，或换一个浏览器。</p>';
+    throw e;
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;

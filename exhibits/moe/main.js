@@ -30,7 +30,7 @@ function emit(fly = true) {
 }
 const setBal = v => { on = v; if (!v) net.bias.fill(0); };
 ui.choice({ label: { en: "Load balancing", zh: "负载均衡" }, value: false, options: [[false, { en: "Off", zh: "关" }], [true, { en: "On", zh: "开" }]], onPick: setBal });
-ui.choice({ label: { en: "Experts per token", zh: "每个 token 派给几个专家" }, value: 2, options: [1, 2, 4].map(n => [n, String(n)]), onPick: v => { k = v; recent = []; } });
+ui.choice({ label: { en: "Experts per token", zh: "每个 token 派给几个专家" }, value: 2, options: [1, 2, 4].map(n => [n, String(n)]), onPick: v => { k = v; recent = []; for (let i = 0; i < 160; i++) emit(false); } });
 const play = ui.button({ label: { en: "Pause", zh: "暂停" }, primary: true, onClick: () => { playing = !playing; play.set(playing ? { en: "Pause", zh: "暂停" } : { en: "Play", zh: "播放" }); } });
 const oB = ui.readout({ en: "Busiest expert", zh: "最忙的专家" }), oI = ui.readout({ en: "Idlest expert", zh: "最闲的专家" }), oN = ui.readout({ en: "Tokens routed", zh: "已分配 token" });
 for (let i = 0; i < 160; i++) emit(false);
