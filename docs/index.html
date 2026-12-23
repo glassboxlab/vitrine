@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrine: see how AI works, in glass</title>
+<meta name="description" content="Interactive glass exhibits of how AI works. The maths inside is real and runs in your browser.">
+<meta property="og:image" content="https://glassboxlab.github.io/vitrine/img/social.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1c2333;--soft:#5b667c;font-family:"Avenir Next",Avenir,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#e9edf2;color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:22px 28px 60px}
+nav{display:flex;gap:22px;align-items:center;font-size:15px}nav b{font-size:18px;margin-right:auto}nav a,nav button{color:var(--ink);background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:6px 0}
+h1{font-size:clamp(36px,5.4vw,66px);line-height:1.03;letter-spacing:-.03em;margin:64px 0 18px;max-width:14ch;text-wrap:balance}:lang(zh) h1{letter-spacing:0;line-height:1.15}
+.lead{font-size:19px;line-height:1.55;max-width:54ch;color:#3b465b;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 26px}
+.grid a{color:inherit;text-decoration:none;display:block}.grid img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:6px;transition:transform .25s}
+.grid a:hover img{transform:translateY(-4px)}.grid h2{font-size:21px;margin:14px 0 4px}.grid p{margin:0;color:var(--soft);line-height:1.5;font-size:15.5px}
+.make{margin-top:70px;border-top:1px solid #cdd5e1;padding-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:26px}.make h2{font-size:28px;margin:0;line-height:1.2;max-width:16ch}.make p{margin:0 0 14px;line-height:1.55;color:#3b465b}
+code{font:14px ui-monospace,Menlo,monospace}pre{background:#1c2333;color:#eef2f8;border-radius:8px;padding:14px 16px;margin:0 0 14px;overflow-x:auto}
+:focus-visible{outline:2px solid #2454ff;outline-offset:3px}@media(max-width:720px){.grid,.make{grid-template-columns:1fr}h1{margin-top:38px}main{padding:18px 20px 44px}}@media(prefers-reduced-motion:reduce){.grid img{transition:none}}
+</style>
+<main>
+<nav><b>Vitrine</b><a href="https://github.com/glassboxlab/vitrine">GitHub</a><button id="lang">中文</button></nav>
+<h1 data-zh="把 AI 放进玻璃柜，看它怎么转">See how AI works, in glass</h1>
+<p class="lead" data-zh="每个展品里都是真的在算，不是动画。拖一拖、点一点、把参数调坏试试。全部在浏览器里运行。">Each case holds an idea that is really computing, not an animation. Turn it, poke it, set the dials wrong. Everything runs in your browser.</p>
+<div class="grid">
+<a href="diffusion.html"><img src="img/diffusion.jpg" alt="Dots forming a heart inside a violet glass case"><h2 data-zh="扩散模型：噪声自己走回家">Diffusion: noise walks home</h2><p data-zh="2400 个随机点，一步步变成爱心、绳结或盒子。">2,400 random dots turn into a heart, a knot or a box, step by step.</p></a>
+<a href="descent.html"><img src="img/descent.jpg" alt="Three coloured trails running down a glass surface"><h2 data-zh="三个优化器，同一座山">Three optimizers, one hill</h2><p data-zh="SGD、Momentum、Adam 同时出发，谁能找到更深的谷？">SGD, Momentum and Adam start together. Which one finds the deeper valley?</p></a>
+<a href="attention.html"><img src="img/attention.jpg" alt="A beam of light picking one of six glass drawers"><h2 data-zh="注意力是怎么学会查东西的">Attention learns to look things up</h2><p data-zh="点「训练」，看它从到处乱看，变成一眼找到。">Press Train and watch it go from looking everywhere to looking in one place.</p></a>
+<a href="moe.html"><img src="img/moe.jpg" alt="Tokens falling from a gate into eight glass tanks"><h2 data-zh="混合专家模型：活都派给谁？">Mixture of experts: who gets the work?</h2><p data-zh="不管它就会偏心。打开负载均衡，水位慢慢拉平。">Left alone it has favourites. Turn on balancing and the tanks level out.</p></a>
+</div>
+<section class="make"><h2 data-zh="想看别的？让你的 Agent 做一个">Want another one? Ask your agent</h2><div>
+<p data-zh="Vitrine 也是一个 Agent 技能，Claude Code、Codex、Cursor 等都能用。装好后直接说：">Vitrine is also an agent skill for Claude Code, Codex, Cursor and others. Install it, then ask:</p>
+<pre><code>npx skills add glassboxlab/vitrine</code></pre>
+<pre><code data-zh="用 vitrine 展示哈希表是怎么处理冲突的">Use vitrine to show how a hash table handles collisions</code></pre></div></section>
+</main>
+<script>
+const els=[...document.querySelectorAll("[data-zh]")];els.forEach(e=>e.dataset.en=e.textContent);
+let s;try{s=localStorage.getItem("vitrine-lang")}catch{}
+let l=new URLSearchParams(location.search).get("lang")||s||(navigator.language.startsWith("zh")?"zh":"en");
+const b=document.getElementById("lang"),show=()=>{document.documentElement.lang=l;els.forEach(e=>e.textContent=e.dataset[l]);b.textContent=l==="en"?"中文":"English"};
+b.onclick=()=>{l=l==="en"?"zh":"en";try{localStorage.setItem("vitrine-lang",l)}catch{}show()};show();
+</script>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "vitrine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Put an idea in a glass case and watch it really run.",
+  "type": "module",
+  "scripts": {
+    "build": "node skills/vitrine/scripts/build.mjs exhibits docs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
